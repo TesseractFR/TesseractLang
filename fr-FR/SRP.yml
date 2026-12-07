@@ -1,0 +1,102 @@
+# Plugin SRP. Textes en MiniMessage ; paramètres entre chevrons (<quantity>).
+# Les lores des items (menu.*, scroll.*) sont affichés sans mise en forme : leurs couleurs sont dans le code.
+# Les répliques des PNJ (npc.*) sont numérotées : on peut en ajouter ou en retirer, une est tirée au hasard.
+srp:
+  contract:
+    chat:
+      prefix: "Contrat"
+    purchase:
+      succeeded: "Parchemin acheté : <quantity> × <material> (<client>), qualité minimale <quality>, récompense <reward> Lys. Tickets restants : <tickets>."
+    tickets:
+      show: "Tickets de contrat : <tickets> (quota par jour : <quota>)."
+    scroll:
+      expired:
+        one: "Un de tes parchemins de contrat a expiré : il a été supprimé de ton inventaire."
+        many: "<count> de tes parchemins de contrat ont expiré : ils ont été supprimés de ton inventaire."
+      name: "Contrat · <material>"
+      type:
+        HARVEST: "Récolte"
+        CRAFT: "Artisanat"
+      to_deliver: "À livrer"
+      quantity: "Quantité : <quantity>"
+      minimal_quality: "Qualité minimale :"
+      reward: "Récompense"
+      gain: "Gain : <reward> lys"
+      expires_at: "Expire le : <date>"
+      bring_to: "» Apporte-le à <npc>"
+      bring_to_default:
+        HARVEST: "PNJ du métier"
+        CRAFT: "PNJ de la compétence"
+    refusal:
+      no_ticket_left: "Tu n'as plus de ticket de contrat aujourd'hui."
+      inventory_full: "Ton inventaire est plein."
+      no_contract_available: "Aucun contrat n'est disponible pour le moment."
+      contract_not_found: "Ce parchemin ne correspond à aucun contrat."
+      contract_expired: "Ce contrat a expiré."
+      wrong_client: "Ce contrat est destiné à <client>."
+      scroll_not_owned: "Tu n'as pas le parchemin de ce contrat."
+      missing_items: "Il te manque <missing> matériaux."
+      not_enough_material: "Tu n'as plus assez de matériaux pour ce contrat."
+      payment_failed: "Le versement de ta récompense a échoué. Préviens le staff."
+      invalid_ticket_amount: "Le montant doit être strictement positif."
+    npc:
+      delivery_succeeded:
+        "1": "Parfait, c'est exactement ce qu'il me fallait ! Voilà tes <gold><amount> Lys</gold>."
+        "2": "Excellent travail ! Tiens, <gold><amount> Lys</gold> bien mérités."
+        "3": "Livraison reçue ! <gold><amount> Lys</gold> pour toi, dépense-les bien."
+      no_scroll_in_hand:
+        "1": "Je n'ai pas de contrat en cours avec toi. Reviens avec un parchemin, ça m'aiderait."
+        "2": "Tu veux me livrer quoi, de l'air ? Montre-moi un parchemin."
+        "3": "Les mains vides ? Même mon chat ramène plus de choses que toi."
+      invalid_scroll:
+        "1": "Ce parchemin est tout froissé, il ne vaut plus rien. Je ne peux rien en faire."
+        "2": "Ce papier n'a plus aucune valeur, même pour allumer mon feu."
+      wrong_client:
+        "1": "Ce parchemin n'est pas pour moi ! Va voir un collègue, je ne suis pas un bureau des objets trouvés."
+        "2": "Ce contrat n'est pas pour mon métier. Tu t'es trompé de PNJ, ça arrive aux meilleurs."
+        "3": "Je lis bien... non, ce n'est pas mon nom dessus. Essaie ailleurs."
+      contract_expired:
+        "1": "Trop tard ! Ce contrat a expiré, même le papier a l'air fatigué."
+        "2": "Tu arrives après la bataille : le délai est dépassé."
+      missing_items:
+        "1": "Il m'en manque encore <missing>. Je sais compter, tu sais."
+        "2": "Encore <missing> à rapporter. Retourne en chercher, je t'attends."
+    staff:
+      tickets_given: "Opération effectuée - <amount> ticket(s) de contrat ajouté(s) à <target>"
+      tickets_show: "<target> : <tickets> ticket(s) (quota par jour : <quota>)"
+    menu:
+      merchant:
+        tickets:
+          name: "Tes tickets"
+          remaining: "Restants aujourd'hui : <tickets>"
+          daily_quota: "Quota par jour : <quota>"
+        buy:
+          name: "Acheter un parchemin"
+          description: "Un contrat tiré au hasard, récolte ou artisanat"
+          cost: "Coût : 1 ticket"
+          click: "» Clique pour acheter"
+          no_ticket_left: "Plus de ticket aujourd'hui"
+        information:
+          name: "Information"
+          daily_quota: "Ton quota de tickets se renouvelle chaque jour"
+          bring_to_npc: "Apporte le parchemin et les matériaux au PNJ indiqué"
+          single_delivery: "Tout se livre en une seule fois, n'oublie rien"
+          expiration: "Un parchemin expiré disparaît de ton inventaire"
+      delivery:
+        confirm:
+          name: "Confirmer la livraison"
+          items_removed: "Les items sont retirés de ton inventaire"
+          reward_paid: "La récompense est versée aussitôt"
+        cancel:
+          name: "Annuler"
+          keep_scroll: "Tu gardes ton parchemin"
+        owned: "Dans ton inventaire : <owned> / <quantity>"
+        money_bonus: "Bonus métier : +<bonus> lys"
+
+# Clé lue par la traduction automatique de l'enum Quality : elle reste à la racine.
+quality:
+  POOR: "Médiocre"
+  NORMAL: "Normale"
+  GOOD: "Bonne"
+  VERY_GOOD: "Très bonne"
+  EXCEPTIONAL: "Exceptionnelle"

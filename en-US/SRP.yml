@@ -1,0 +1,102 @@
+# SRP plugin. Texts in MiniMessage; parameters in angle brackets (<quantity>).
+# Item lores (menu.*, scroll.*) are displayed without formatting: their colors live in the code.
+# NPC lines (npc.*) are numbered: add or remove some freely, one is picked at random.
+srp:
+  contract:
+    chat:
+      prefix: "Contract"
+    purchase:
+      succeeded: "Scroll bought: <quantity> × <material> (<client>), minimum quality <quality>, reward <reward> Lys. Tickets left: <tickets>."
+    tickets:
+      show: "Contract tickets: <tickets> (daily quota: <quota>)."
+    scroll:
+      expired:
+        one: "One of your contract scrolls has expired: it was removed from your inventory."
+        many: "<count> of your contract scrolls have expired: they were removed from your inventory."
+      name: "Contract · <material>"
+      type:
+        HARVEST: "Harvest"
+        CRAFT: "Crafting"
+      to_deliver: "To deliver"
+      quantity: "Quantity: <quantity>"
+      minimal_quality: "Minimum quality:"
+      reward: "Reward"
+      gain: "Payout: <reward> lys"
+      expires_at: "Expires on: <date>"
+      bring_to: "» Bring it to <npc>"
+      bring_to_default:
+        HARVEST: "Job NPC"
+        CRAFT: "Skill NPC"
+    refusal:
+      no_ticket_left: "You have no contract tickets left today."
+      inventory_full: "Your inventory is full."
+      no_contract_available: "No contract is available right now."
+      contract_not_found: "This scroll doesn't match any contract."
+      contract_expired: "This contract has expired."
+      wrong_client: "This contract is meant for <client>."
+      scroll_not_owned: "You don't have the scroll for this contract."
+      missing_items: "You are missing <missing> materials."
+      not_enough_material: "You no longer have enough materials for this contract."
+      payment_failed: "Your reward payment failed. Please tell the staff."
+      invalid_ticket_amount: "The amount must be strictly positive."
+    npc:
+      delivery_succeeded:
+        "1": "Perfect, that's exactly what I needed! Here are your <gold><amount> Lys</gold>."
+        "2": "Excellent work! Here, <gold><amount> Lys</gold>, well earned."
+        "3": "Delivery received! <gold><amount> Lys</gold> for you, spend them wisely."
+      no_scroll_in_hand:
+        "1": "I don't have any ongoing contract with you. Come back with a scroll, that would help."
+        "2": "What are you delivering, thin air? Show me a scroll."
+        "3": "Empty-handed? Even my cat brings back more than you."
+      invalid_scroll:
+        "1": "This scroll is all crumpled, it's worthless now. I can't do anything with it."
+        "2": "This paper is worth nothing anymore, not even to light my fire."
+      wrong_client:
+        "1": "This scroll isn't for me! Go see a colleague, I'm not a lost and found office."
+        "2": "This contract isn't for my trade. Wrong NPC, it happens to the best of us."
+        "3": "Let me read... no, that's not my name on it. Try somewhere else."
+      contract_expired:
+        "1": "Too late! This contract has expired, even the paper looks tired."
+        "2": "You're late to the party: the deadline has passed."
+      missing_items:
+        "1": "I'm still missing <missing>. I can count, you know."
+        "2": "<missing> more to bring. Go get them, I'll wait."
+    staff:
+      tickets_given: "Done - <amount> contract ticket(s) added to <target>"
+      tickets_show: "<target>: <tickets> ticket(s) (daily quota: <quota>)"
+    menu:
+      merchant:
+        tickets:
+          name: "Your tickets"
+          remaining: "Left today: <tickets>"
+          daily_quota: "Daily quota: <quota>"
+        buy:
+          name: "Buy a scroll"
+          description: "A random contract, harvest or crafting"
+          cost: "Cost: 1 ticket"
+          click: "» Click to buy"
+          no_ticket_left: "No tickets left today"
+        information:
+          name: "Information"
+          daily_quota: "Your ticket quota renews every day"
+          bring_to_npc: "Bring the scroll and the materials to the NPC shown"
+          single_delivery: "Everything is delivered at once, don't forget anything"
+          expiration: "An expired scroll disappears from your inventory"
+      delivery:
+        confirm:
+          name: "Confirm delivery"
+          items_removed: "The items are taken from your inventory"
+          reward_paid: "The reward is paid right away"
+        cancel:
+          name: "Cancel"
+          keep_scroll: "You keep your scroll"
+        owned: "In your inventory: <owned> / <quantity>"
+        money_bonus: "Job bonus: +<bonus> lys"
+
+# Key read by the automatic translation of the Quality enum: it stays at the root.
+quality:
+  POOR: "Poor"
+  NORMAL: "Normal"
+  GOOD: "Good"
+  VERY_GOOD: "Very good"
+  EXCEPTIONAL: "Exceptional"
